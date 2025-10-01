@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+ 
+<body>
+    <div id="title" class="hero">HATE IS FUEL</div>
+    <div id="stash">
+        <img src="https://i.ytimg.com/vi/zAnkXo_n0dA/maxresdefault.jpg" alt="bills">
+    </div>
+    <ul>
+        <li class="item">6</li>
+        <li class="item">9</li>
+    </ul>
+ 
+    <script>
+        //words used to declare variables:
+        //const - creates a constant
+        //let - creates a variable that can be changed - proper scoping
+ 
+        console.log("Hello World");
+        //Line comment
+        //Get an element by it's id
+        const header = document.getElementById("title");
+        console.log(header);
+        header.innerText = "James is so ANNOYING";
+ 
+        /*
+        Basic ways to select elements
+        getElementById
+        querySelector (css selector) Note: This returns just the first ocurrence!
+        querySelectorAll (css selector) Note: This returns an HTML Collection (list)
+        */
+ 
+        //querySelector demo
+        const firstLI = document.querySelector("li");
+        firstLI.style.color = "red";
+        firstLI.style.fontSize = "3em";
+ 
+        //querySelectorAll demo
+        const allLIs = document.querySelectorAll(".item");
+        allLIs[1].style.color = "blue";
+ 
+        allLIs[1].innerHTML = "<span class='six'>6</span><span id='seven'>7</span>"
+        const secLI = document.querySelector(".six")
+        secLI.style.fontSize = "2em"
+        const seven = document.querySelector("#seven")
+        seven.style.display = "inline-block";
+        seven.style.transform = "rotate(180deg)";
+        document.querySelector("img").src = "https://th.bing.com/th/id/OIF.5Jy1eE8WLkVrORfkip198w?o=7rm=3&rs=1&pid=ImgDetMain&o=7&am…"
+        document.querySelector("img").style.display = "block";
+        const stash = document.getElementById("stash")
+        const myH2 = document.createElement("h2");
+        myH2.innerHTML = "James doesn't think he's annoying";
+        stash.prepend(myH2);
+        stash.append("I HATE James");
+ 
+        myH2.after("I HATE James SOOO MUCH");
+ 
+        //Mr.Klins Most used:
+        //querySelector/querySelectorAll
+        //append/prepend
+        //innerHTML
+    </script>
+</body>
+ 
+</html>

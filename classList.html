@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img, video{
+            max-width: 200px;
+        }
+        .rotated{
+            transform: rotate(90deg);
+        }
+        .bordered{
+            border: 3px solid black;
+        }
+        .hidden{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="bigDiv" class="rotated" src="./image.png" alt="">
+    </div>
+    <p><a id ="mooLink" href="#">This link really Mooooooooves me</a></p>
+    <form id="cowForm" action="#">
+        <input type="number" value="50" min="0" max="200" name="cowCount">
+        <button type="submit">GO!</button>
+    </form>
+    <div class="hidden">
+        <video id="superSecret" src="COWS_AT_THE_GRASS.mp4"></video>
+        <p id="pbSpeed"></p>
+    </div>
+    <script>
+        const bigDiv = document.getElementById("bigDiv");
+        console.log(bigDiv.classList);
+        bigDiv.classList.add("bordered")
+        bigDiv.classList.remove("rotated")
+        const mooLink = document.getElementById("mooLink")
+        const video = document.getElementById("superSecret")
+        //event listeners
+        mooLink.addEventListener("click", function(event){
+            // find the first element with the hidden class
+            //remove the hidden class
+            event.preventDefault()
+            const hidden = document.querySelector(".hidden");
+            hidden.classList.remove("hidden");
+        video.play()
+        video.loop = true
+        video.playbackRate = 1
+        document.getElementById("pbSpeed").innerHTML = (video.playbackRate)
+    })
+ 
+        video.addEventListener("click", function(){
+            /*
+            if(!video.paused){
+                video.pause()
+            }else{
+                video.play()
+            }*/
+            video.playbackRate = (video.playbackRate + 1) % 17
+            document.getElementById("pbSpeed").innerHTML = (video.playbackRate)
+ 
+        })
+ 
+        const form = document.getElementById("cowForm")
+        form.addEventListener("submit", (e)=>{
+            e.preventDefault()
+            const fd = new FormData(form)
+            let cowCount = (fd.get("cowCount"))
+            //start var, condition, increment/change
+            for(let i = 0; i < cowCount; i++){
+                const cowClone = video.cloneNode(true)
+                cowClone.style.position = "absolute"
+                cowClone.style.top = (i*50) + "px"
+                if(i%2==0){
+                    cowClone.style.left = (i*50) + "px"
+                }else{
+                    cowClone.style.right = (i*50) + "px"
+                }
+                cowClone.playbackRate = i % 17
+                cowClone.loop = true
+                cowClone.play()
+                document.body.append(cowClone)
+            }
+        })
+    </script>
+</body>
+</html>
+ 
